@@ -14,12 +14,19 @@ const countryEl = document.querySelector("#country")
 const countryNameEl = document.querySelector("#countryName")
 const flagEl = document.querySelector("#flag")
 const alphaOneEl = document.querySelector("#alphaOne")
+const capitalEl = document.querySelector("#capital")
+const populationEl = document.querySelector("#population")
+const areaEl = document.querySelector("#area")
+const densityEl = document.querySelector("#density")
+const countryInfoContainerEl = document.querySelector("#countryInfoContainer")
+const giddyEl = document.querySelector("#giddy")
 let countryEntered;
 
 searchBtnEl.addEventListener("click", async function countryInfoApp() {
     try {
     countryEntered = searchCountryInfoEl.value
-    // countryDataEl.style.display = "grid"
+    countryInfoContainerEl.style.display = "grid"
+    giddyEl.style.display = "grid"
     const res = await fetch(`https://countries.dev/name/${countryEntered}`)
     const data = await res.json()
     const currencyData = data[0].currencies[0].code
@@ -33,13 +40,17 @@ searchBtnEl.addEventListener("click", async function countryInfoApp() {
     const coordinatesData = data[0].latlng.join(", ")
     const flagImg = data[0].flags.svg
     const alphaOneData = data[0].alpha2Code
+    const capitalCity = data[0].capital
+    const populationData = data[0].population
+    const areaData = data[0].area
+    const densityData = Math.round(data[0].populationDensity) 
     // console.log(extractData);
     searchCountryInfoEl.value = ""
     countryEl.textContent = `key fact about ${countryEntered}`
     CurrenciesEl.textContent = `${currencyData}`
     LanguagesEl.textContent = `${launguageData}`
     timeZonesEl.textContent = `${timeZoneData}`
-    callinCodeEl.textContent = `${callingCodeData}`
+    callinCodeEl.textContent = `+${callingCodeData}`
     DemonymEl.textContent = `${demonymData}`
     topLevelDomainEl.textContent = `${topLevelDomainData}`
     isoCodesEl.textContent = `${isoCodesData}`
@@ -47,6 +58,10 @@ searchBtnEl.addEventListener("click", async function countryInfoApp() {
     coordinatesEl.textContent = `${coordinatesData}`
     countryNameEl.textContent = `${countryEntered}`
     alphaOneEl.textContent = `${alphaOneData}`
+    capitalEl.textContent = `${capitalCity}`
+    populationEl.textContent = `${populationData}`
+    areaEl.textContent = `${areaData} km²`
+    densityEl.textContent = `${densityData} km²`
     flagEl.src = `${flagImg}`
     } catch (error) {
         alert("Country not found")
